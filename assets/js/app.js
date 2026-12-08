@@ -269,40 +269,35 @@
       }
     }
 
-    // 2. Optional Free Auto-Email via FormSubmit.co
-    if (
-      td.enableAutoEmailViaFormSubmit &&
-      cfg.brand.supportEmail &&
-      !cfg.brand.supportEmail.includes("YOUR_EMAIL")
-    ) {
+    // 2. Optional Free Auto-Email via Web3Forms (99.99% uptime, zero backend)
+    if (td.web3formsAccessKey && td.web3formsAccessKey.trim() !== "") {
       try {
-        const res = await fetch(
-          `https://formsubmit.co/ajax/${encodeURIComponent(cfg.brand.supportEmail)}`,
-          {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              Accept: "application/json"
-            },
-            body: JSON.stringify({
-              _subject: `[LICENSE TICKET ${payload.orderRef}] ${payload.product} ($${payload.amountUsd})`,
-              Order_Reference: payload.orderRef,
-              Product: payload.product,
-              Billing: payload.billing,
-              Amount: `$${payload.amountUsd} (${payload.network})`,
-              Buyer_Name: payload.name || "-",
-              Delivery_Email: payload.email,
-              Telegram_or_Discord: payload.contact,
-              NT8_Machine_ID: payload.machineId,
-              TxID: payload.txid,
-              Blockchain_Explorer: payload.explorerUrl,
-              Notes: payload.notes || "-"
-            })
-          }
-        );
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json"
+          },
+          body: JSON.stringify({
+            access_key: td.web3formsAccessKey.trim(),
+            subject: `[LICENSE TICKET ${payload.orderRef}] ${payload.product} ($${payload.amountUsd})`,
+            from_name: `${cfg.brand.name} ${cfg.brand.suffix} License Desk`,
+            Order_Reference: payload.orderRef,
+            Product: payload.product,
+            Billing: payload.billing,
+            Amount: `$${payload.amountUsd} (${payload.network})`,
+            Buyer_Name: payload.name || "-",
+            Delivery_Email: payload.email,
+            Telegram_or_Discord: payload.contact,
+            NT8_Machine_ID: payload.machineId,
+            TxID: payload.txid,
+            Blockchain_Explorer: payload.explorerUrl,
+            Notes: payload.notes || "-"
+          })
+        });
         if (res.ok) sentChannels.push("Email Inbox");
       } catch (e) {
-        console.warn("FormSubmit dispatch error:", e);
+        console.warn("Web3Forms dispatch error:", e);
       }
     }
 

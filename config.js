@@ -22,12 +22,12 @@ window.SITE_CONFIG = {
 
   /**
    * Automatic License Ticket Delivery (100% Free on GitHub Pages)
-   * - Direct 1-click Telegram Ticket -> https://t.me/Rezahla
-   * - Automatic Background Email -> reza.3236@gmail.com (via FormSubmit.co)
+   * - Direct 1-click Telegram Ticket -> https://t.me/Rezahla (Always active)
+   * - Automatic Background Email -> Paste free key from https://web3forms.com below
    * - Optional Cloudflare Worker Webhook -> telegram-ticket-worker.js
    */
   ticketDelivery: {
-    enableAutoEmailViaFormSubmit: true,
+    web3formsAccessKey: "",
     telegramBotWebhookUrl: ""
   },
 
