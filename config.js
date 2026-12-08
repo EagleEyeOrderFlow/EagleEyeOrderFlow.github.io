@@ -27,7 +27,7 @@ window.SITE_CONFIG = {
    * - Optional Cloudflare Worker Webhook -> telegram-ticket-worker.js
    */
   ticketDelivery: {
-    web3formsAccessKey: "",
+    web3formsAccessKey: "95887687-f06d-4a51-bfda-d022dd00c31b",
     telegramBotWebhookUrl: ""
   },
 
