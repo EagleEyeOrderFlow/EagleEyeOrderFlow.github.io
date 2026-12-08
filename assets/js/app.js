@@ -263,7 +263,26 @@
     containerEl.appendChild(img);
   }
 
-  // Dispatch ticket automatically to Telegram Bot Worker and/or FormSubmit Email if configured
+  // Referral / Partner Affiliate Tracking (?ref=PartnerName)
+  function captureAffiliateRef() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const ref = params.get("ref") || params.get("utm_source");
+      if (ref && ref.trim()) {
+        localStorage.setItem("eo_affiliate_ref", ref.trim().slice(0, 64));
+      }
+    } catch {}
+  }
+
+  function getAffiliateRef() {
+    try {
+      return localStorage.getItem("eo_affiliate_ref") || "Direct";
+    } catch {
+      return "Direct";
+    }
+  }
+
+  // Dispatch ticket automatically to Telegram Bot Worker and/or Web3Forms Email if configured
   async function dispatchTicketBackground(payload) {
     const td = cfg.ticketDelivery || {};
     const sentChannels = [];
@@ -305,6 +324,7 @@
             NT8_Machine_ID: payload.machineId,
             TxID: payload.txid,
             Blockchain_Explorer: payload.explorerUrl,
+            Referred_By: payload.affiliateRef || "Direct",
             Notes: payload.notes || "-"
           })
         });
@@ -865,6 +885,7 @@
       portalLatestRef = generateOrderRef();
       const explorerUrl = buildExplorerUrl(wallet, txid);
 
+      const affiliateRef = getAffiliateRef();
       portalLatestTicketText = [
         `=== ${cfg.brand.name} ${cfg.brand.suffix} LICENSE TICKET ===`,
         `Ticket Ref: ${portalLatestRef}`,
@@ -877,6 +898,7 @@
         `NT8 Machine ID: ${machineId}`,
         `TxID: ${txid}`,
         `Verify On-Chain: ${explorerUrl}`,
+        affiliateRef !== "Direct" ? `Referred By: ${affiliateRef}` : null,
         notes ? `Notes: ${notes}` : null
       ]
         .filter(Boolean)
@@ -897,6 +919,7 @@
         machineId,
         txid,
         explorerUrl,
+        affiliateRef,
         notes
       });
 
@@ -1057,6 +1080,7 @@
       const txid = $("#buyerTxid").value.trim();
       const explorerUrl = buildExplorerUrl(wallet, txid);
 
+      const affiliateRef = getAffiliateRef();
       latestTicketText = [
         `=== ${cfg.brand.name} ${cfg.brand.suffix} LICENSE ORDER ===`,
         `Order Ref: ${activeOrderRef}`,
@@ -1067,8 +1091,11 @@
         `Telegram/Discord: ${contact}`,
         `NT8 Machine ID: ${machineId}`,
         `TxID: ${txid}`,
-        `Verify On-Chain: ${explorerUrl}`
-      ].join("\n");
+        `Verify On-Chain: ${explorerUrl}`,
+        affiliateRef !== "Direct" ? `Referred By: ${affiliateRef}` : null
+      ]
+        .filter(Boolean)
+        .join("\n");
 
       await dispatchTicketBackground({
         orderRef: activeOrderRef,
@@ -1080,7 +1107,8 @@
         contact,
         machineId,
         txid,
-        explorerUrl
+        explorerUrl,
+        affiliateRef
       });
 
       $("#sendTelegramTicketBtn").href = `https://t.me/${cfg.brand.telegramUsername}?text=${encodeURIComponent(latestTicketText)}`;
@@ -1120,6 +1148,7 @@
 
   // Boot
   document.addEventListener("DOMContentLoaded", () => {
+    captureAffiliateRef();
     hydrateBrand();
     initMobileNav();
     initHeroChartSwitcher();
