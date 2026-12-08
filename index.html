@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EagleEyeOrderFlow — 3 Native Institutional Tools for NinjaTrader 8</title>
+  <meta name="description" content="EagleEyeOrderFlow — Three specialized NinjaTrader 8 institutional systems: (1) GEX Dark Pool Eagle-Eye Pro v9.4 with London Fix Breakouts, (2) Institutional OrderFlow Lab with 28 Bid/Ask Patterns & Prop Firm Simulator, and (3) CME Intermarket Sniper V5." />
+  <meta property="og:title" content="EagleEyeOrderFlow — Institutional GEX, OrderFlow Lab & CME Sniper Suite for NinjaTrader 8" />
+  <meta property="og:description" content="Stop trading blind. 3 distinct native C# Direct2D systems for NinjaTrader 8 — live 0DTE GEX & London Fix breakouts, 28-pattern Bid/Ask Quant Lab, and CME Intermarket SMT V5." />
+  <meta property="og:image" content="assets/images/eagle-es-15m-londonfix.jpg" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+
+  <!-- TOP INSTITUTIONAL MARKET TICKER -->
+  <div class="ticker-bar" aria-label="Supported CME Futures Instruments">
+    <div class="ticker-track">
+      <span class="ticker-item"><span class="ticker-dot"></span><span class="ticker-tag">01 EAGLE-EYE PRO v9.4</span> Live 0DTE GEX • Dark Pool • London Fix Breakouts • Iceberg &amp; Sweep</span>
+      <span class="ticker-item"><span class="ticker-dot"></span><span class="ticker-tag">02 ORDERFLOW LAB</span> 28 Real Bid/Ask Patterns • No-Code 3-Bar Builder • Purged Walk-Forward • Prop Simulator</span>
+      <span class="ticker-item"><span class="ticker-dot"></span><span class="ticker-tag">03 CME SNIPER V5</span> Auto Indices/Metals Mode • ZN Bond Correlation • Triad &amp; Silver SMT • LVN/nPOC</span>
+      <span class="ticker-item"><span class="ticker-dot"></span><span class="ticker-tag">MARKETS</span> ES • NQ • GC (Gold) • CL • 6E • SI • ZN • ZB • RTY • YM • 6B</span>
+      <span class="ticker-item"><span class="ticker-dot"></span><span class="ticker-tag">CHECKOUT</span> Non-Custodial Direct USDT (TRC-20) • Instant License Ticket</span>
+    </div>
+  </div>
+
+  <!-- STICKY GLASS NAVBAR -->
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand-logo" aria-label="Home">
+        <span class="brand-mark">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#00e676" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </span>
+        <span><span data-brand-name>EAGLEEYE</span> <span class="brand-text-sub" data-brand-suffix>ORDERFLOW</span></span>
+      </a>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#edge">The Edge</a>
+        <a href="#suite">3 Tools</a>
+        <a href="#proof">10 Live Charts</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#claim-license" class="text-emerald">Claim License</a>
+        <a href="#faq">FAQ</a>
+      </div>
+
+      <div class="nav-actions">
+        <a href="https://t.me/Rezahla" data-link="telegramDirect" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Telegram</a>
+        <a href="#pricing" class="btn btn-primary btn-sm">Get Instant Access</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ====================================================================
+         HERO SECTION
+         ==================================================================== -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="pulse-dot"></span>
+            3 Distinct Native NinjaTrader 8 Systems • Direct2D GPU
+          </div>
+          <h1>
+            Ditch the 6-Monitor Chaos.<br />
+            <span class="gradient-text">Wait for One Clean Signal &amp; Trade Alongside Banks.</span>
+          </h1>
+          <p class="hero-sub">
+            Stop getting dizzy jumping between Footprint charts, Volume Profile, Delta, Divergence, Absorption, and GEX web dashboards.
+            Our 3 native <strong>NinjaTrader 8</strong> institutional systems process everything in real time on <strong>one crystal-clear screen</strong> — so you stop entering blind, wait calmly for high-conviction <strong>BUY / SELL</strong> consensus alongside smart money, and target high-R:R institutional moves.
+          </p>
+
+          <div class="hero-cta-row">
+            <button class="btn btn-primary btn-lg" data-open-checkout="suite">
+              Unlock Full 3-Tool Suite
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+            </button>
+            <button class="btn btn-outline btn-lg" id="heroWatchLiveBtn" type="button">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="#00e676"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              Watch Live Gold Trade
+            </button>
+          </div>
+
+          <div class="hero-trust-pills">
+            <span class="trust-pill">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              100% Real Exchange Bid/Ask
+            </span>
+            <span class="trust-pill">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              Zero Repaint Live Mode
+            </span>
+            <span class="trust-pill">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              Direct USDT (TRC-20) Checkout
+            </span>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE HERO TERMINAL FRAME -->
+        <div class="terminal-frame">
+          <div class="terminal-topbar">
+            <div class="terminal-dots">
+              <span class="t-dot red"></span>
+              <span class="t-dot yellow"></span>
+              <span class="t-dot green"></span>
+              <span class="mono" style="font-size:11px; color:#94a3b8; margin-left:6px;">REAL NT8 CAPTURES</span>
+            </div>
+            <div class="chart-switcher" role="tablist">
+              <button class="chart-tab active" data-hero-chart="gc_live">LIVE GC 5-Lot</button>
+              <button class="chart-tab" data-hero-chart="es_fix">ES London Fix</button>
+              <button class="chart-tab" data-hero-chart="lab_builder">OrderFlow Lab</button>
+              <button class="chart-tab" data-hero-chart="gc_fix">GC Fix Drop</button>
+            </div>
+          </div>
+
+          <div class="terminal-viewport" id="heroChartViewport" title="Click to inspect full HD resolution">
+            <img id="heroChartImg" src="assets/images/eagle-gc-1m-live-trade.jpg" alt="Live 5-Contract Gold Futures trade off Put Wall Floor, Dark Pool, SWEEP 21 and 63-Lot Aggressive Buyer on NinjaTrader 8" />
+            <span class="zoom-hint">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+              Click to Zoom HD
+            </span>
+          </div>
+
+          <div class="terminal-caption" id="heroChartCaption">
+            <span style="color:#e2e8f0;">LIVE GC 1m (5 Contracts) — Put Wall + Dark Pool + 63-Lot Sweep</span>
+            <div class="caption-badges">
+              <span class="mini-badge green">▲ BUY A+ 4.2R</span>
+              <span class="mini-badge gold">SWEEP ▲ 21</span>
+              <span class="mini-badge cyan">63-LOT BUYER / ICE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- METRICS STRIP -->
+    <section class="metrics-strip">
+      <div class="container metrics-grid">
+        <div class="metric-card">
+          <div class="metric-val text-emerald">3 Separate</div>
+          <div class="metric-label">Cleanly architected NT8 products — deploy individually or combined in one desk.</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val text-gold">London Fix</div>
+          <div class="metric-label">Automated R/S benchmark levels in Eagle-Eye Pro where breaks spark sharp moves.</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val text-cyan">28 Patterns</div>
+          <div class="metric-label">Real Bid/Ask Strategy Builder, Auto-Discovery &amp; Prop Simulator in OrderFlow Lab.</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">Direct2D</div>
+          <div class="metric-label">Hardware GPU rendering &amp; RAM sync — zero NT8 lag during NY Open or 08:30 ET news.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         HIGH-IMPACT PERSUASION: DITCH 6 MONITORS + 10-OF-28 SIGNAL CONSENSUS
+         ==================================================================== -->
+    <section class="chaos-section">
+      <div class="container">
+        <div class="section-header" style="margin-bottom: 42px;">
+          <span class="section-kicker">Break the Cycle of Avoidable Losses</span>
+          <h2>Most Traders Keep Losing. We Engineered This Desk to Help You Protect Your Capital &amp; Build Consistency.</h2>
+          <p>
+            Traders blow accounts because they enter blind against hidden institutional walls while staring at six chaotic screens. Put real bank-level Order Flow &amp; Liquidity on your side — stop bleeding capital on guesswork and build disciplined, repeatable performance.
+          </p>
+        </div>
+
+        <div class="chaos-grid">
+          <!-- LEFT CARD: NO MORE MULTI-MONITOR OVERWHELM -->
+          <div class="chaos-card">
+            <div>
+              <div class="mono text-crimson" style="font-size:11.5px; font-weight:700; letter-spacing:0.08em; margin-bottom:10px;">
+                STOP GETTING LOST ACROSS 6 SCREENS
+              </div>
+              <h3 style="font-size:24px; line-height:1.22; margin-bottom:12px;">
+                No More Juggling Monitors Just to Read Order Flow
+              </h3>
+              <p style="font-size:14.5px; color:var(--text-secondary);">
+                Why burn your focus flipping between six separate windows — and still enter two candles too late? Eliminate all of these scattered panels from your desk:
+              </p>
+
+              <div class="monitor-pills">
+                <span class="monitor-pill">Footprint Window</span>
+                <span class="monitor-pill">Volume Profile Chart</span>
+                <span class="monitor-pill">Delta / CVD Panel</span>
+                <span class="monitor-pill">Divergence Scanner</span>
+                <span class="monitor-pill">Absorption Tape</span>
+                <span class="monitor-pill">External GEX Website</span>
+              </div>
+
+              <div class="collapse-arrow">ALL FUSED INTO ONE NATIVE NT8 CHART</div>
+            </div>
+
+            <div class="clean-outcome-box">
+              <strong>Calm, Disciplined Execution Alongside Institutions</strong>
+              <p>
+                Every Footprint imbalance, Absorption trap, Delta divergence, Volume Profile POC, Dark Pool block, and London Fix wall is tracked automatically in RAM. You simply stay patient, wait for the clean professional trigger, and ride institutional momentum with confidence.
+              </p>
+            </div>
+          </div>
+
+          <!-- RIGHT CARD: CUSTOM 10-OF-28 SIMULTANEOUS SIGNAL CONSENSUS -->
+          <div class="chaos-card consensus-card">
+            <div>
+              <div class="mono text-emerald" style="font-size:11.5px; font-weight:700; letter-spacing:0.08em; margin-bottom:10px;">
+                CUSTOM INSTITUTIONAL CONSENSUS ENGINE
+              </div>
+              <h3 style="font-size:24px; line-height:1.22; margin-bottom:12px;">
+                Pick From 28 Order Flow Signals — Demand 10+ Simultaneously on ONE Candle
+              </h3>
+              <p style="font-size:14.5px; color:var(--text-secondary);">
+                Tired of weak single-indicator arrows? Inside <strong>Institutional OrderFlow Lab</strong>, YOU choose your favorite institutional signals out of <strong>28 real Bid/Ask patterns</strong> and set your strict threshold — for example: <em>"Only print a clean BUY or SELL when 10 signals fire together on the exact same candle."</em>
+              </p>
+
+              <div class="consensus-meter">
+                <div class="consensus-meter-top">
+                  <span class="text-cyan">ACTIVE BAR CONSENSUS EXAMPLE</span>
+                  <span class="text-emerald"><strong>10 / 28 SIGNALS ALIGNED ✓</strong></span>
+                </div>
+                <div class="consensus-chips">
+                  <span class="c-chip lit">✓ Delta Divergence</span>
+                  <span class="c-chip lit">✓ Max/Min Absorption</span>
+                  <span class="c-chip lit">✓ 3x Stacked Imb</span>
+                  <span class="c-chip lit">✓ POC In Wick</span>
+                  <span class="c-chip lit">✓ Stopping Volume</span>
+                  <span class="c-chip lit">✓ Trapped Traders</span>
+                  <span class="c-chip lit">✓ Market Sweep</span>
+                  <span class="c-chip lit">✓ Value Area Wick</span>
+                  <span class="c-chip lit">✓ Zero Print</span>
+                  <span class="c-chip lit">✓ Buying Tail</span>
+                </div>
+                <div class="consensus-trigger-bar">
+                  <span>BAR-CLOSE CONFIRMED (ZERO REPAINT)</span>
+                  <span class="text-emerald">▲ CLEAN OF BUY PRINTED</span>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center; justify-content:space-between;">
+              <span style="font-size:13px; color:var(--text-primary); font-weight:600;">No blind trades. Only institutional-grade precision.</span>
+              <button class="btn btn-primary btn-sm" data-open-checkout="suite">Get Full 3-Tool Access</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PROBLEM VS INSTITUTIONAL EDGE
+         ==================================================================== -->
+    <section id="edge" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Why 90% of Retail Futures Traders Fail</span>
+          <h2>Replace Disconnected Web Dashboards &amp; Curve-Fitted Scripts With Native Engineering</h2>
+          <p>
+            Serious ES, NQ, GC, and 6E traders spend hundreds every month juggling external GEX websites and lagging retail indicators.
+            Each of our 3 NinjaTrader 8 tools solves one specific institutional edge with zero overlap.
+          </p>
+        </div>
+
+        <div class="compare-grid">
+          <div class="compare-card bad">
+            <h3 class="compare-title text-crimson">The Typical Retail Setup</h3>
+            <ul class="compare-list">
+              <li><span class="icon-x">[✕]</span><span><strong>$150–$300/month</strong> paid to external GEX &amp; Dark Pool web dashboards — manually drawing levels onto NT8 every morning.</span></li>
+              <li><span class="icon-x">[✕]</span><span><strong>Fake Order Flow indicators</strong> estimating delta from candle OHLC instead of true exchange Bid/Ask ticks.</span></li>
+              <li><span class="icon-x">[✕]</span><span><strong>Overfitted strategies</strong> that pass naive backtests but blow Apex / Topstep Trailing Drawdown on live accounts.</span></li>
+              <li><span class="icon-x">[✕]</span><span><strong>Missing key session triggers</strong> like the institutional London Fix breakout levels where major Gold &amp; ES trends accelerate.</span></li>
+              <li><span class="icon-x">[✕]</span><span><strong>Blind to intermarket divergence</strong> between Bonds (<span class="mono">ZN</span>), Silver (<span class="mono">SI</span>), and Equity Indices (<span class="mono">ES/NQ/RTY</span>).</span></li>
+            </ul>
+          </div>
+
+          <div class="compare-card good">
+            <h3 class="compare-title text-emerald">Our 3-Pillar NinjaTrader 8 Architecture</h3>
+            <ul class="compare-list">
+              <li><span class="icon-check">[01]</span><span><strong>GEX Dark Pool Eagle-Eye Pro:</strong> 1-click Live GEX Walls, Dark Pool blocks, <strong>London Fix R/S Breakout Engine</strong>, 8-Point OrderFlow HUD, Icebergs &amp; Whale Sweeps.</span></li>
+              <li><span class="icon-check">[02]</span><span><strong>Institutional OrderFlow Lab:</strong> Standalone 28-pattern Bid/Ask Strategy Builder, Auto-Discovery (Train/Val/Holdout), Purged Walk-Forward, Dual Monte Carlo &amp; Prop Firm Simulator.</span></li>
+              <li><span class="icon-check">[03]</span><span><strong>CME Intermarket Sniper V5:</strong> Compact floating <span class="mono">ZN</span> Bond correlation, automatic <strong>Triad SMT / Metals Silver SMT</strong>, Macro HTF Bias &amp; 1-click LVN/Poor/nPOC console.</span></li>
+              <li><span class="icon-check">[✓]</span><span><strong>100% Native C# Direct2D:</strong> Lightning-fast GPU rendering with zero chart freezing during CPI, NFP, or 09:30 NY Open.</span></li>
+              <li><span class="icon-check">[✓]</span><span><strong>Modular Ownership:</strong> Buy strictly the tool that fits your trading style, or bundle all 3 into the Full Institutional Suite and save $480.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         DEEP-DIVE 3-TOOL SUITE SHOWCASE (100% SEPARATED PRODUCTS)
+         ==================================================================== -->
+    <section id="suite" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Three Distinct, Independent NinjaTrader 8 Products</span>
+          <h2>Select a Software Below to Inspect Its Exact Capabilities &amp; Charts</h2>
+          <p>
+            We keep all three systems cleanly separated so you see the exact interface, logic, and live chart captures of each software without confusion.
+          </p>
+        </div>
+
+        <div class="suite-nav" role="tablist">
+          <button class="suite-tab-btn active" data-suite-tab="eagle">
+            <span class="mono text-emerald">SOFTWARE 01</span> GEX Dark Pool Eagle-Eye Pro (v9.4)
+          </button>
+          <button class="suite-tab-btn" data-suite-tab="lab">
+            <span class="mono text-cyan">SOFTWARE 02</span> Institutional OrderFlow Lab
+          </button>
+          <button class="suite-tab-btn" data-suite-tab="sniper">
+            <span class="mono text-gold">SOFTWARE 03</span> CME Intermarket Sniper V5
+          </button>
+        </div>
+
+        <!-- ================================================================
+             SOFTWARE 01: GEX DARK POOL EAGLE-EYE PRO (v9.4)
+             ================================================================ -->
+        <div class="suite-panel active" id="panel-eagle">
+          <div class="product-showcase-card" style="border-top: 3px solid var(--emerald);">
+            <div class="product-split">
+              <div>
+                <div class="product-badge-row">
+                  <span class="mini-badge green">SOFTWARE 01 • v9.4</span>
+                  <span class="mini-badge gold">LONDON FIX BREAKOUT ENGINE</span>
+                  <span class="mini-badge cyan">DIRECT2D GPU</span>
+                </div>
+                <h3 class="product-title">GEX Dark Pool Eagle-Eye Pro (v9.4)</h3>
+                <p class="product-lead">
+                  An all-in-one institutional liquidity radar and order flow HUD built natively on NinjaTrader 8.
+                  Plots where Options Market Makers, Dark Pool blocks, and London Fix benchmarks sit — and confirms real-time order flow defense or breakdown.
+                </p>
+
+                <!-- LONDON FIX BREAKOUT SPOTLIGHT -->
+                <div class="london-fix-callout">
+                  <h4>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    Automated London Fix Breakout Engine (DST-Aware)
+                  </h4>
+                  <p>
+                    Automatically highlights the 1-hour institutional <strong>London Fix</strong> window and projects exact <strong>LDN FIX R (Resistance)</strong> and <strong>LDN FIX S (Support)</strong> lines with automatic daylight-saving adjustment.
+                    Breaking either London Fix boundary routinely ignites decisive directional expansions — sharp institutional selloffs below <span class="mono">LDN FIX S</span> or sustained rallies above <span class="mono">LDN FIX R</span>, as captured on our ES &amp; GC charts.
+                  </p>
+                </div>
+
+                <div class="feature-grid">
+                  <div class="feature-box">
+                    <h4><span class="text-emerald">01.</span> Live GEX + Dark Pool Map</h4>
+                    <p>1-click extraction of Call Wall (+GEX), Put Wall Floor (0DTE), Gamma Flip (Zero GEX), Dark Pool Blocks, GEX Profile, and Positive vs. Negative Gamma Regime across GC, ES, NQ, YM, RTY, CL, SI, ZN, ZB, 6E, 6B &amp; Crypto.</p>
+                  </div>
+                  <div class="feature-box">
+                    <h4><span class="text-cyan">02.</span> 8-Point Confluence HUD</h4>
+                    <p>Pure tick-based real-time scoring: Institutional Wall Test + DOM Pulling warning, Multi-Chart RAM Fusion, CVD Divergence, 3x Stacked Imbalance, Trapped Wick-POC (golden ring), Pace-of-Tape Brake &amp; Session VWAP/VPOC.</p>
+                  </div>
+                  <div class="feature-box">
+                    <h4><span class="text-gold">03.</span> Live Iceberg &amp; Whale Sweeps</h4>
+                    <p>Detects hidden Iceberg (<span class="mono">ICE</span>) absorption orders, aggressive Whale Sweeps (<span class="mono">SWEEP</span>), and Finished Auction Locks right at institutional boundaries.</p>
+                  </div>
+                  <div class="feature-box">
+                    <h4><span class="text-emerald">04.</span> On-Chart Controls &amp; Persistence</h4>
+                    <p>Instant mode toggles (<span class="mono">Sniper</span>, <span class="mono">Radar</span>, <span class="mono">Full Map</span>), structured Command alerts (Entry / SL / TP1 / TP2 + R:R), audio/popup notifications, and automatic disk persistence across NT8 restarts.</p>
+                  </div>
+                </div>
+
+                <div style="display:flex; gap:12px; flex-wrap:wrap;">
+                  <button class="btn btn-primary" data-open-checkout="eagle">Get Eagle-Eye Pro Only</button>
+                  <button class="btn btn-gold" data-open-checkout="suite">Get All 3 Tools (Save $480)</button>
+                </div>
+              </div>
+
+              <!-- EAGLE-EYE 5-SHOT INTERACTIVE VIEWER -->
+              <div>
+                <div class="shot-card product-eagle" id="viewer-eagle">
+                  <div class="shot-img-wrap" data-viewer-zoom="eagle">
+                    <img id="viewer-img-eagle" src="assets/images/eagle-es-15m-londonfix.jpg" alt="Eagle-Eye Pro ES 15-Minute London Fix Breakout Crash" />
+                    <span class="zoom-hint">Click to Zoom HD</span>
+                  </div>
+                  <div class="product-thumb-strip" data-viewer-thumbs="eagle"></div>
+                  <div class="shot-body" style="padding:16px 18px;">
+                    <div class="mono" style="font-size:11.5px; color:var(--emerald);" id="viewer-title-eagle"></div>
+                    <p style="font-size:13px; color:var(--text-secondary);" id="viewer-desc-eagle"></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================================================================
+             SOFTWARE 02: INSTITUTIONAL ORDERFLOW LAB (100% SEPARATE & PURE)
+             ================================================================ -->
+        <div class="suite-panel" id="panel-lab">
+          <div class="product-showcase-card" style="border-top: 3px solid var(--cyan);">
+            <div class="product-split">
+              <div>
+                <div class="product-badge-row">
+                  <span class="mini-badge cyan">SOFTWARE 02 • QUANT LAB</span>
+                  <span class="mini-badge green">28 REAL BID/ASK PATTERNS</span>
+                  <span class="mini-badge gold">PROP FIRM SIMULATOR</span>
+                </div>
+                <h3 class="product-title">Institutional OrderFlow Lab</h3>
+                <p class="product-lead">
+                  A completely standalone quantitative Order Flow research, strategy discovery, and zero-repaint live execution platform for NinjaTrader 8 — built for futures &amp; prop-firm traders demanding hard statistical proof over guesswork.
+                </p>
+
+                <div class="product-note-banner">
+                  <strong>100% Standalone Software:</strong> All 4 screenshots on the right show pure <strong>Institutional OrderFlow Lab</strong> running natively on GC Gold (60 Range &amp; 20 Range) — completely independent from Eagle-Eye Pro and CME Sniper V5.
+                </div>
+
+                <div class="feature-grid">
+                  <div class="feature-box">
+                    <h4><span class="text-cyan">01.</span> 28 Native Bid/Ask Patterns</h4>
+                    <p>Zero fake OHLC estimation across Volumetric, Range, Minute, Tick &amp; Volume bars. Organized into 4 groups: <strong>POC &amp; Value Area</strong> (01–07), <strong>Delta &amp; Absorption</strong> (08–14), <strong>Imbalances &amp; Prints</strong> (15–21), and <strong>Volume &amp; Traps</strong> (22–28).</p>
+                  </div>
+                  <div class="feature-box">
+                    <h4><span class="text-emerald">02.</span> Demand 10+ Simultaneous Signals</h4>
+                    <p>You control the conviction filter: pick from <strong>28 real Order Flow signals</strong> across 1–3 sequential candles and set <span class="mono">Min Match</span> (e.g., require <strong>7, 10, or 15 signals firing simultaneously on one candle</strong>) before a clean <span class="mono">▲ BUY</span> / <span class="mono">▼ SELL</span> prints (+ Load/Save JSON).</p>
+                  </div>
+                  <div class="feature-box">
+                    <h4><span class="text-gold">03.</span> Auto-Discovery &amp; Prop Simulator</h4>
+                    <p>Scans thousands of combinations via <strong>Train / Validation / Holdout</strong> 3-way split, <strong>Purged Walk-Forward</strong>, 5-Window Validation, Dual Monte Carlo, and a built-in <strong>Prop Firm Simulator</strong> (Daily Loss, Trailing DD, Consistency + real commissions &amp; slippage).</p>
+                  </div>
+                  <div class="feature-box">
+                    <h4><span class="text-cyan">04.</span> Zero-Repaint Live &amp; Key Levels</h4>
+                    <p>Strict bar-close confirmed <span class="mono">▲ OF BUY</span> / <span class="mono">▼ OF SELL</span> signals, audio/text alerts, automatic CSV trade logs, Direct2D HUD, plus independent Key Levels overlay (Asia/London/COMEX/NY sessions, IB, PDH/PDL, VWAP, 08:30 ET News &amp; GEX/DP).</p>
+                  </div>
+                </div>
+
+                <div style="display:flex; gap:12px; flex-wrap:wrap;">
+                  <button class="btn btn-primary" data-open-checkout="lab">Get OrderFlow Lab Only</button>
+                  <button class="btn btn-gold" data-open-checkout="suite">Get All 3 Tools (Save $480)</button>
+                </div>
+              </div>
+
+              <!-- ORDERFLOW LAB 4-SHOT PURE REAL VIEWER -->
+              <div>
+                <div class="shot-card product-lab" id="viewer-lab">
+                  <div class="shot-img-wrap" data-viewer-zoom="lab">
+                    <img id="viewer-img-lab" src="assets/images/of-lab-builder-gc60r.jpg" alt="Institutional OrderFlow Lab Strategy Builder & Backtester on GC 60 Range" />
+                    <span class="zoom-hint">Click to Zoom HD</span>
+                  </div>
+                  <div class="product-thumb-strip" data-viewer-thumbs="lab"></div>
+                  <div class="shot-body" style="padding:16px 18px;">
+                    <div class="mono" style="font-size:11.5px; color:var(--cyan);" id="viewer-title-lab"></div>
+                    <p style="font-size:13px; color:var(--text-secondary);" id="viewer-desc-lab"></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================================================================
+             SOFTWARE 03: CME INTERMARKET SNIPER V5 / METALS V5
+             ================================================================ -->
+        <div class="suite-panel" id="panel-sniper">
+          <div class="product-showcase-card" style="border-top: 3px solid var(--gold);">
+            <div class="product-split">
+              <div>
+                <div class="product-badge-row">
+                  <span class="mini-badge gold">SOFTWARE 03 • VERSION 5</span>
+                  <span class="mini-badge green">TRIAD &amp; METALS SMT</span>
+                  <span class="mini-badge cyan">ZN BOND FLOW</span>
+                </div>
+                <h3 class="product-title">CME Intermarket Sniper V5 (Indices &amp; Metals)</h3>
+                <p class="product-lead">
+                  A lightweight, standalone floating intermarket intelligence console for NinjaTrader 8.
+                  Automatically adapts to your active futures market — tracking Treasury Bond flight-to-safety, cross-market SMT divergence, Macro HTF Bias, and key auction liquidity targets.
+                </p>
+
+                <div class="product-note-banner">
+                  <strong>Clean Floating Module:</strong> Look at the compact top-center panel (<span class="mono">= CME SNIPER V5</span> / <span class="mono">= CME METALS V5</span>) in the screenshots. It runs independently on any NT8 chart and pairs effortlessly alongside Eagle-Eye Pro without clutter.
+                </div>
+
+                <div class="feature-grid">
+                  <div class="feature-box">
+                    <h4><span class="text-gold">01.</span> Auto-Adaptive Asset Engine</h4>
+                    <p>Automatically switches between <strong>CME SNIPER V5 [NQ+ RTY+ ZN+]</strong> on Equity Indices and <strong>CME METALS V5 [SI+ ZN+]</strong> on COMEX Gold (<span class="mono">GC</span>) to track the exact institutional sister markets.</p>
+                  </div>
+                  <div class="feature-box">
+                    <h4><span class="text-emerald">02.</span> ZN Bond Correlation &amp; Z-Score</h4>
+                    <p>Measures live 10-Year Treasury Bond (<span class="mono">ZN</span>) correlation (<span class="mono">r</span>), R-factor, and Z-Score to classify <strong>FLIGHT-SAFE</strong> macro moves vs. <strong>DECOUPLED</strong> chop.</p>
+                  </div>
+                  <div class="feature-box">
+                    <h4><span class="text-cyan">03.</span> Live Triad &amp; Silver SMT Divergence</h4>
+                    <p>Detects live Relative Strength (<span class="mono">RS %</span>) and institutional <strong>BEAR / BULL TRIAD SMT</strong> (ES/NQ/RTY) or <strong>SILVER SMT (SI)</strong> divergence to filter fake breakouts immediately.</p>
+                  </div>
+                  <div class="feature-box">
+                    <h4><span class="text-gold">04.</span> 1-Click Auction Targets Console</h4>
+                    <p>Instant on-console toggles for <span class="mono">TP/SL</span>, <span class="mono">LVN</span> (Low Volume Nodes), <span class="mono">POOR</span> Highs/Lows, <span class="mono">nPOC</span> (Naked POCs), and <span class="mono">1X/2X</span> range extensions alongside Macro HTF Bias (<span class="mono">CAPIT ONLY</span>).</p>
+                  </div>
+                </div>
+
+                <div style="display:flex; gap:12px; flex-wrap:wrap;">
+                  <button class="btn btn-primary" data-open-checkout="sniper">Get CME Sniper V5 Only</button>
+                  <button class="btn btn-gold" data-open-checkout="suite">Get All 3 Tools (Save $480)</button>
+                </div>
+              </div>
+
+              <!-- CME SNIPER V5 3-SHOT VIEWER -->
+              <div>
+                <div class="shot-card product-sniper" id="viewer-sniper">
+                  <div class="shot-img-wrap" data-viewer-zoom="sniper">
+                    <img id="viewer-img-sniper" src="assets/images/eagle-gc-15m-walls.png" alt="CME Metals V5 [SI+ ZN+] Console on GC 15-Minute Chart" />
+                    <span class="zoom-hint">Click to Zoom HD</span>
+                  </div>
+                  <div class="product-thumb-strip" data-viewer-thumbs="sniper"></div>
+                  <div class="shot-body" style="padding:16px 18px;">
+                    <div class="mono" style="font-size:11.5px; color:var(--gold-bright);" id="viewer-title-sniper"></div>
+                    <p style="font-size:13px; color:var(--text-secondary);" id="viewer-desc-sniper"></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         ALL 9 LIVE HD CHARTS — FILTERABLE BY SOFTWARE (ZERO MIXING)
+         ==================================================================== -->
+    <section id="proof" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">10 Unfiltered NinjaTrader 8 Chart, Live Trade &amp; UI Captures</span>
+          <h2>Full HD Visual Gallery — Filterable by Software</h2>
+          <p>
+            Inspect every product cleanly on its own — including live 5-contract Gold execution. Click any chart for full-screen HD zoom with arrow navigation.
+          </p>
+        </div>
+
+        <!-- STRICT PRODUCT FILTER BAR -->
+        <div class="gallery-filters" role="group" aria-label="Filter gallery by software">
+          <button class="filter-pill active" data-filter="all">All Captures (10)</button>
+          <button class="filter-pill" data-filter="eagle">01. Eagle-Eye Pro + London Fix (6)</button>
+          <button class="filter-pill" data-filter="lab">02. Institutional OrderFlow Lab (4)</button>
+          <button class="filter-pill" data-filter="sniper">03. CME Sniper V5 Console (4)</button>
+        </div>
+
+        <div class="gallery-grid-3" id="fullGalleryGrid"></div>
+
+        <!-- VIDEO WALKTHROUGH SHOWCASE -->
+        <div class="video-grid" id="videoGrid"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PRICING SECTION (HIGH-TICKET CRYPTO-NATIVE)
+         ==================================================================== -->
+    <section id="pricing" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Instant Global Licensing • No Bank Restrictions</span>
+          <h2>Institutional Licensing — Direct Non-Custodial Crypto Checkout</h2>
+          <p>
+            Purchase any individual software cleanly on its own, or save $480 with the complete 3-tool Institutional Suite.
+            Direct wallet-to-wallet settlement via USDT (TRC-20) with fast NinjaTrader 8 Machine ID activation.
+          </p>
+        </div>
+
+        <div class="billing-toggle-wrap">
+          <div class="billing-switch" role="group" aria-label="License Billing Cycle">
+            <button class="billing-btn active" data-billing="lifetime">Lifetime License (Best Value)</button>
+            <button class="billing-btn" data-billing="quarterly">Quarterly Access (3 Months)</button>
+          </div>
+        </div>
+
+        <div class="pricing-grid" id="pricingGrid">
+          <!-- CARD 1: CME SNIPER V5 -->
+          <div class="price-card">
+            <div class="price-tag text-gold">Software 03 • Intermarket V5</div>
+            <h3>CME Intermarket Sniper V5</h3>
+            <p class="price-desc">Auto Indices/Metals console: ZN Bond correlation, Triad &amp; Silver SMT + LVN/nPOC.</p>
+            <div class="price-amount-row">
+              <span class="price-num" data-price-el="sniper">$290</span>
+              <span class="price-currency">USDT</span>
+            </div>
+            <div class="price-cycle" data-cycle-el>One-time payment • Lifetime updates</div>
+            <ul class="price-features">
+              <li>Auto-Switch: CME Sniper V5 &amp; Metals V5</li>
+              <li>ZN Bond Flight-to-Safety (<span class="mono">r</span> &amp; Z-Score)</li>
+              <li>Live ES/NQ/RTY Triad &amp; Silver (SI) SMT</li>
+              <li>1-Click LVN, Poor High/Low &amp; nPOC</li>
+              <li>1 NinjaTrader 8 Machine ID</li>
+            </ul>
+            <button class="btn btn-outline btn-block" data-open-checkout="sniper">Buy with Crypto</button>
+          </div>
+
+          <!-- CARD 2: EAGLE-EYE PRO -->
+          <div class="price-card">
+            <div class="price-tag text-emerald">Software 01 • Most Popular</div>
+            <h3>GEX Dark Pool Eagle-Eye Pro</h3>
+            <p class="price-desc">Live 0DTE GEX walls, Dark Pool blocks, London Fix breakouts, 8-Point HUD &amp; Icebergs.</p>
+            <div class="price-amount-row">
+              <span class="price-num" data-price-el="eagle">$590</span>
+              <span class="price-currency">USDT</span>
+            </div>
+            <div class="price-cycle" data-cycle-el>One-time payment • Lifetime updates</div>
+            <ul class="price-features">
+              <li>1-Click Live GEX + Dark Pool Map</li>
+              <li><strong>Automated London Fix R/S Breakouts</strong></li>
+              <li>8-Point Real Tick Confluence HUD</li>
+              <li>Live Iceberg (ICE) &amp; Whale Sweep Alerts</li>
+              <li>Multi-Symbol CME (ES, NQ, GC, CL, 6E...)</li>
+              <li>1 NinjaTrader 8 Machine ID</li>
+            </ul>
+            <button class="btn btn-primary btn-block" data-open-checkout="eagle">Buy with Crypto</button>
+          </div>
+
+          <!-- CARD 3: ORDERFLOW LAB -->
+          <div class="price-card">
+            <div class="price-tag text-cyan">Software 02 • Quant Flagship</div>
+            <h3>Institutional OrderFlow Lab</h3>
+            <p class="price-desc">28-pattern Bid/Ask Builder, Auto-Discovery, Purged WF &amp; Prop-Firm Simulator.</p>
+            <div class="price-amount-row">
+              <span class="price-num" data-price-el="lab">$790</span>
+              <span class="price-currency">USDT</span>
+            </div>
+            <div class="price-cycle" data-cycle-el>One-time payment • Lifetime updates</div>
+            <ul class="price-features">
+              <li>28 Real Exchange Bid/Ask Patterns</li>
+              <li>Visual 3-Bar No-Code Builder + JSON</li>
+              <li>Auto-Discovery (Train / Val / Holdout)</li>
+              <li>Purged Walk-Forward &amp; Dual Monte Carlo</li>
+              <li><strong>Built-In Prop Firm Rules Simulator</strong></li>
+              <li>Zero-Repaint Live Mode + Key Levels</li>
+            </ul>
+            <button class="btn btn-primary btn-block" data-open-checkout="lab">Buy with Crypto</button>
+          </div>
+
+          <!-- CARD 4: FULL SUITE (FEATURED) -->
+          <div class="price-card featured">
+            <div class="price-ribbon">BEST VALUE — SAVE $480</div>
+            <div class="price-tag text-gold">Complete 3-Software Desk</div>
+            <h3>Full Institutional Suite</h3>
+            <p class="price-desc">Own all 3 independent systems together: Eagle-Eye Pro + OrderFlow Lab + CME Sniper V5.</p>
+            <div class="price-amount-row">
+              <span class="price-num text-gold" data-price-el="suite">$1,190</span>
+              <span class="price-currency">USDT</span>
+              <span class="price-strike" id="suiteStrike">$1,670</span>
+            </div>
+            <div class="price-cycle" data-cycle-el>One-time payment • All future upgrades</div>
+            <ul class="price-features">
+              <li><strong>01. GEX Dark Pool Eagle-Eye Pro (v9.4)</strong></li>
+              <li><strong>02. Institutional OrderFlow Lab</strong></li>
+              <li><strong>03. CME Intermarket Sniper V5</strong></li>
+              <li><strong>2 NinjaTrader 8 Machine IDs</strong></li>
+              <li>Private Institutional Discord &amp; Setup Guides</li>
+              <li>Priority Support &amp; Lifetime Updates</li>
+            </ul>
+            <button class="btn btn-gold btn-block" data-open-checkout="suite">Unlock Full Suite Now</button>
+          </div>
+        </div>
+
+        <div class="crypto-strip">
+          <div>
+            <strong style="font-size:14.5px;">Accepted Non-Custodial Payment Rails</strong>
+            <div style="font-size:12.5px; color:var(--text-secondary);">Direct wallet-to-wallet settlement • Zero hidden gateway fees • Worldwide availability</div>
+          </div>
+          <div class="crypto-pills">
+            <span class="crypto-pill text-emerald" style="border-color:var(--emerald-border);">USDT (TRC-20 • TRON)</span>
+            <span class="crypto-pill">Direct Wallet-to-Wallet</span>
+            <span class="crypto-pill">TronScan Verified</span>
+            <span class="crypto-pill">Zero Bank Restrictions</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         DEDICATED ON-PAGE USDT PAYMENT & LICENSE DELIVERY TICKET CENTER
+         ==================================================================== -->
+    <section id="claim-license" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Direct USDT Payment &amp; Instant License Ticket Desk</span>
+          <h2>Pay Directly With USDT (TRC-20) &amp; Submit Your Software Delivery Ticket</h2>
+          <p>
+            Send USDT (TRC-20) directly to our official wallet below, then submit your Transaction Hash (TxID) and NinjaTrader 8 Machine ID.
+            We verify your payment on TronScan and deliver your compiled NT8 software package &amp; active license directly to your Email and Telegram.
+          </p>
+        </div>
+
+        <div class="ticket-portal-grid">
+          <!-- LEFT COLUMN: STEP 1 DIRECT WALLET PAYMENT -->
+          <div class="portal-panel">
+            <span class="portal-step-badge step1">STEP 1 • SEND DIRECT USDT / CRYPTO</span>
+            <h3 style="font-size:21px; margin-bottom:14px;">Select License &amp; Copy Official Wallet</h3>
+
+            <div class="form-grid" style="margin-bottom:14px;">
+              <div class="form-group">
+                <label for="portalProductSelect">Choose Software / Suite</label>
+                <select class="portal-select" id="portalProductSelect">
+                  <option value="suite" selected>Full Institutional Suite (All 3 Tools)</option>
+                  <option value="eagle">01. GEX Dark Pool Eagle-Eye Pro v9.4</option>
+                  <option value="lab">02. Institutional OrderFlow Lab</option>
+                  <option value="sniper">03. CME Intermarket Sniper V5</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="portalBillingSelect">License Duration</label>
+                <select class="portal-select" id="portalBillingSelect">
+                  <option value="lifetime" selected>Lifetime License (One-Time)</option>
+                  <option value="quarterly">Quarterly Access (3 Months)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="portal-amount-banner">
+              <div>
+                <div style="font-size:11.5px; color:var(--text-secondary);">EXACT AMOUNT TO SEND</div>
+                <div style="font-size:12px; color:var(--cyan);" id="portalMachinesInfo">2 NinjaTrader 8 Machine IDs</div>
+              </div>
+              <div class="mono text-emerald" style="font-size:24px; font-weight:700;" id="portalAmountDisplay">1,190 USDT</div>
+            </div>
+
+            <div style="font-size:12.5px; font-weight:600; color:var(--text-secondary); margin-bottom:8px;">
+              Select Payment Network:
+            </div>
+            <div class="network-selector" id="portalNetworkSelector"></div>
+
+            <div class="wallet-box" style="margin-bottom:0;">
+              <div class="qr-wrap" id="portalQrContainer" aria-label="USDT Wallet QR Code"></div>
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+                  <span class="mono" style="font-size:12px; color:var(--cyan);" id="portalNetTitle">USDT • TRC-20 (TRON)</span>
+                  <span class="mini-badge green" id="portalNetBadge">Most Popular</span>
+                </div>
+                <div class="address-row">
+                  <div class="address-code" id="portalWalletAddress">Loading...</div>
+                  <button class="btn btn-primary btn-sm" id="portalCopyWalletBtn" type="button">Copy</button>
+                </div>
+                <div style="font-size:11.5px; color:var(--text-secondary);" id="portalFeeNote"></div>
+              </div>
+            </div>
+
+            <div class="delivery-steps-mini">
+              <div class="d-step">
+                <div class="d-num">01. PAY</div>
+                <p>Send exact USDT amount via TRON (TRC-20) directly to our official wallet.</p>
+              </div>
+              <div class="d-step">
+                <div class="d-num">02. TICKET</div>
+                <p>Submit your TxID &amp; NT8 Machine ID in Step 2 right beside this box.</p>
+              </div>
+              <div class="d-step">
+                <div class="d-num">03. DELIVER</div>
+                <p>We verify on-chain &amp; send your compiled NT8 .zip + active license.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: STEP 2 LICENSE DELIVERY TICKET FORM -->
+          <div class="portal-panel ticket-form-panel">
+            <span class="portal-step-badge step2">STEP 2 • SUBMIT PAYMENT TICKET</span>
+            <h3 style="font-size:21px; margin-bottom:8px;">Claim Your NinjaTrader 8 Software &amp; License</h3>
+            <p style="font-size:13.5px; color:var(--text-secondary); margin-bottom:20px;">
+              Already sent your USDT/crypto? Fill this ticket so our licensing desk verifies your transaction on-chain and delivers your files immediately.
+            </p>
+
+            <form id="portalTicketForm">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="ptName">Your Name / Trader Alias *</label>
+                  <input class="form-input" id="ptName" type="text" required placeholder="John D." />
+                </div>
+                <div class="form-group">
+                  <label for="ptEmail">Delivery Email (For .zip File) *</label>
+                  <input class="form-input" id="ptEmail" type="email" required placeholder="trader@domain.com" />
+                </div>
+                <div class="form-group">
+                  <label for="ptContact">Telegram or Discord Username *</label>
+                  <input class="form-input" id="ptContact" type="text" required placeholder="@yourhandle" />
+                </div>
+                <div class="form-group">
+                  <label for="ptMachineId">
+                    <span>NT8 Machine ID *</span>
+                    <span style="color:var(--cyan); font-weight:400; font-size:10.5px;">Help → About</span>
+                  </label>
+                  <input class="form-input" id="ptMachineId" type="text" required placeholder="Paste NT8 Machine ID" />
+                </div>
+                <div class="form-group full">
+                  <label for="ptTxid">
+                    <span>Blockchain Transaction Hash (TxID) *</span>
+                    <span style="color:var(--emerald); font-weight:400; font-size:10.5px;">Auto-links TronScan / Arbiscan</span>
+                  </label>
+                  <input class="form-input" id="ptTxid" type="text" required placeholder="Paste full TxID from your wallet or exchange" />
+                </div>
+                <div class="form-group full">
+                  <label for="ptNotes">Optional Note / 2nd Machine ID (for Full Suite)</label>
+                  <input class="form-input" id="ptNotes" type="text" placeholder="Optional: second Machine ID or preferred delivery channel" />
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-lg btn-block" id="portalSubmitBtn">
+                Submit Payment Ticket &amp; Request License Delivery
+              </button>
+            </form>
+
+            <!-- GENERATED RECEIPT & DIRECT SEND BUTTONS -->
+            <div class="ticket-receipt-card" id="portalReceiptCard">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <span class="ticket-status-pill">✓ LICENSE TICKET CREATED</span>
+                <span class="mono text-gold" style="font-size:12px; font-weight:700;" id="ptRefDisplay">TICKET #EO-2026-0000</span>
+              </div>
+
+              <p style="font-size:13px; color:var(--text-secondary); margin-top:10px;" id="ptDeliveryStatusMsg">
+                Click <strong>Send Ticket on Telegram</strong> below (1 click, pre-filled) so we receive your TxID + NT8 Machine ID instantly and send your software files:
+              </p>
+
+              <pre class="receipt-pre" id="ptReceiptPreview"></pre>
+
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <a href="#" id="ptTelegramBtn" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+                  Send Ticket on Telegram (Instant)
+                </a>
+                <a href="#" id="ptEmailBtn" class="btn btn-outline btn-sm">
+                  Send via Email
+                </a>
+                <a href="#" id="ptExplorerBtn" target="_blank" rel="noopener" class="btn btn-outline btn-sm">
+                  Verify TxID On-Chain
+                </a>
+                <button type="button" id="ptCopyBtn" class="btn btn-outline btn-sm">
+                  Copy Ticket
+                </button>
+                <button type="button" id="ptDownloadBtn" class="btn btn-outline btn-sm">
+                  Download Receipt (.txt)
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         AFFILIATE / PARTNER CALLOUT
+         ==================================================================== -->
+    <section class="section" style="padding-top: 10px;">
+      <div class="container">
+        <div class="affiliate-banner">
+          <div>
+            <span class="section-kicker" style="margin-bottom:8px;">Partner &amp; Creator Program</span>
+            <h3>Futures YouTuber, Prop Educator, or Discord Owner?</h3>
+            <p>
+              Earn <strong class="text-emerald">35%–40% instant USDT commission</strong> on every referral plus a complimentary partner license to showcase our 3 NinjaTrader 8 systems to your trading community.
+            </p>
+          </div>
+          <a href="#" data-link="telegramDirect" target="_blank" rel="noopener" class="btn btn-primary btn-lg">
+            Apply for Partner Access
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         FAQ SECTION
+         ==================================================================== -->
+    <section id="faq" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Technical &amp; Licensing FAQ</span>
+          <h2>Frequently Asked Questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button class="faq-q">
+              <span>Are the 3 software products independent or do I need all of them?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a-inner">
+                All three tools are <strong>100% independent NinjaTrader 8 add-ons</strong>. You can run <strong>Eagle-Eye Pro v9.4</strong> alone for Live GEX, Dark Pool, London Fix breakouts &amp; OrderFlow HUD; run <strong>Institutional OrderFlow Lab</strong> alone for quantitative Bid/Ask strategy discovery, Prop Firm testing &amp; Zero-Repaint Live execution; or run <strong>CME Intermarket Sniper V5</strong> alone as a floating Bond/SMT/LVN console — or combine them in the Full Suite.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q">
+              <span>How do the automated London Fix levels in Eagle-Eye Pro work?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a-inner">
+                Eagle-Eye Pro automatically marks the 1-hour <strong>London Fix</strong> benchmark window (adjusting automatically for London DST changes) and projects <strong>LDN FIX R</strong> and <strong>LDN FIX S</strong> levels directly on your chart. On Gold (<span class="mono">GC</span>), S&amp;P 500 (<span class="mono">ES</span>), and Euro FX (<span class="mono">6E</span>), a decisive break of either London Fix boundary frequently unleashes high-momentum institutional drops or rallies.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q">
+              <span>Will running these tools freeze NinjaTrader 8 during NY Open or 08:30 ET News?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a-inner">
+                No. Every module is engineered in native C# with <strong>Direct2D GPU hardware rendering</strong> and efficient RAM caching, keeping charts smooth and responsive even during CPI, NFP, and the 09:30 NY equity open.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q">
+              <span>Do you offer a free trial or demo build?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a-inner">
+                To protect our proprietary C# institutional algorithms and maintain exclusivity for licensed traders, we do not distribute free trials. Instead, we publish high-resolution unfiltered chart captures across ES, GC, and 6E plus uncut video walkthroughs showing every HUD element, Builder screen, and live signal transparently.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q">
+              <span>Is this compatible with Prop Firms (Apex, Topstep, MyFundedFutures, Tradeify)?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a-inner">
+                Yes. All three systems run natively inside NinjaTrader 8 as analytical indicators and strategy validation tools. In addition, <strong>Institutional OrderFlow Lab</strong> includes a dedicated <strong>Prop Firm Rules Simulator</strong> tab (Daily Loss Limit, Trailing Drawdown, and Consistency checks) to stress-test setups before risking funded accounts.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-q">
+              <span>How do Crypto payment and NinjaTrader Machine ID delivery work?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-a">
+              <div class="faq-a-inner">
+                Click any <strong>Buy with Crypto</strong> button or scroll to the <strong>Claim License</strong> desk, send the exact USDT amount via the <strong>TRC-20 (TRON)</strong> network using the QR code or wallet address, and submit your <strong>TxID</strong> and <strong>NinjaTrader 8 Machine ID</strong> (<span class="mono">Help → About → Machine ID</span>). Once confirmed on TronScan, your compiled NT8 package and active license are delivered rapidly via Telegram and Email.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CONVERSION CTA BANNER -->
+    <section class="section" style="padding: 46px 0 76px;">
+      <div class="container">
+        <div class="final-cta-banner">
+          <div class="eyebrow" style="margin-bottom:16px;">
+            <span class="pulse-dot"></span>
+            Stop the Bleeding • Trade With Institutional Precision
+          </div>
+          <h2>Tired of Giving Your Capital Back to the Market?<br /><span class="gradient-text">Trust Proven Institutional Data &amp; Build Consistent, Repeatable Results.</span></h2>
+          <p>
+            Most retail traders stay trapped in a cycle of avoidable losses and failed funded challenges. Equip your NinjaTrader 8 desk with 0DTE GEX walls, London Fix breakouts, 28-signal simultaneous Order Flow consensus, and Prop-Firm stress-testing — so every trade is backed by discipline, clarity, and institutional edge.
+          </p>
+          <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
+            <button class="btn btn-gold btn-lg" data-open-checkout="suite">Unlock Full 3-Tool Suite (Save $480)</button>
+            <a href="#pricing" class="btn btn-outline btn-lg">Compare Individual Tools</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====================================================================
+       FOOTER + CFTC RULE 4.41 RISK DISCLOSURE
+       ==================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <div class="brand-logo" style="margin-bottom:10px;">
+            <span class="brand-mark">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00e676" stroke-width="2">
+                <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+              </svg>
+            </span>
+            <span><span data-brand-name>EAGLEEYE</span> <span class="brand-text-sub" data-brand-suffix>ORDERFLOW</span></span>
+          </div>
+          <p style="font-size:13.5px; color:var(--text-secondary); max-width:440px;">
+            Three Independent Institutional NinjaTrader 8 Systems: GEX Dark Pool Eagle-Eye Pro, Institutional OrderFlow Lab, and CME Intermarket Sniper V5.
+          </p>
+        </div>
+
+        <div class="footer-socials">
+          <a href="https://t.me/Rezahla" data-link="telegramDirect" target="_blank" rel="noopener" class="social-link">Telegram Support</a>
+          <a href="mailto:reza.3236@gmail.com" data-link="emailDirect" class="social-link">Email Desk</a>
+          <a href="#" data-link="youtube" target="_blank" rel="noopener" class="social-link">YouTube</a>
+          <a href="#" data-link="twitter" target="_blank" rel="noopener" class="social-link">X (Twitter)</a>
+          <a href="#" data-link="discord" target="_blank" rel="noopener" class="social-link">Discord</a>
+          <a href="#" data-link="github" target="_blank" rel="noopener" class="social-link">GitHub</a>
+        </div>
+      </div>
+
+      <div class="cftc-box">
+        <strong>RISK DISCLOSURE (CFTC RULE 4.41):</strong> Futures, options, and foreign currency trading contains substantial risk and is not for every investor. An investor could potentially lose all or more than the initial investment. Risk capital is money that can be lost without jeopardizing one's financial security or lifestyle. Only risk capital should be used for trading and only those with sufficient risk capital should consider trading. Past performance is not necessarily indicative of future results. Hypothetical or simulated performance results have certain limitations. Unlike an actual performance record, simulated results do not represent actual trading. All software tools provided by <span data-brand-name>EAGLEEYE</span> <span data-brand-suffix>ORDERFLOW</span> are analytical decision-support tools and educational software for NinjaTrader 8 and do not constitute financial or investment advice. NinjaTrader&reg; is a registered trademark of NinjaTrader Group, LLC; we are an independent third-party software developer not affiliated with NinjaTrader Group, LLC.
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="yearNow">2026</span> <span data-brand-name>EAGLEEYE</span> <span data-brand-suffix>ORDERFLOW</span>. All rights reserved.</span>
+        <span class="mono">Built for NinjaTrader 8 • Direct2D • Non-Custodial Crypto Licensing</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ====================================================================
+       NON-CUSTODIAL CRYPTO CHECKOUT MODAL
+       ==================================================================== -->
+  <div class="modal-overlay" id="checkoutModal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+      <div class="modal-header">
+        <div>
+          <div class="mono text-emerald" style="font-size:11px; letter-spacing:0.08em;">NON-CUSTODIAL DIRECT CHECKOUT</div>
+          <h3 id="checkoutTitle" style="font-size:20px; margin-top:2px;">Complete Crypto License Order</h3>
+        </div>
+        <button class="modal-close" id="closeCheckoutBtn" aria-label="Close Checkout">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="checkout-summary">
+          <div>
+            <div style="font-size:12px; color:var(--text-secondary);" id="coCycleLabel">Lifetime License</div>
+            <strong style="font-size:17px;" id="coProductName">Full Institutional Suite</strong>
+            <div style="font-size:12px; color:var(--cyan);" id="coMachinesLabel">2 NinjaTrader 8 Machine IDs</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="mono text-emerald" style="font-size:26px; font-weight:700;" id="coAmountDisplay">1,190 USDT</div>
+            <div class="mono" style="font-size:11px; color:var(--text-muted);" id="coOrderRef">REF: EO-2026-0000</div>
+          </div>
+        </div>
+
+        <div style="margin-bottom:10px; font-size:13px; font-weight:600; color:var(--text-primary);">
+          1. Select Payment Network
+        </div>
+        <div class="network-selector" id="networkSelector"></div>
+
+        <div class="wallet-box">
+          <div class="qr-wrap" id="qrContainer" aria-label="Wallet QR Code"></div>
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+              <span class="mono" style="font-size:12px; color:var(--cyan);" id="selectedNetTitle">USDT • TRC-20 (TRON)</span>
+              <span class="mini-badge green" id="selectedNetBadge">Most Popular</span>
+            </div>
+            <div class="address-row">
+              <div class="address-code" id="walletAddressText">Loading...</div>
+              <button class="btn btn-outline btn-sm" id="copyAddressBtn" type="button">Copy</button>
+            </div>
+            <div style="font-size:12px; color:var(--text-secondary);" id="walletFeeNote"></div>
+          </div>
+        </div>
+
+        <div style="margin-bottom:12px; font-size:13px; font-weight:600; color:var(--text-primary);">
+          2. Enter Delivery Details &amp; Transaction Hash (TxID)
+        </div>
+        <form id="orderVerifyForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="buyerEmail">Delivery Email *</label>
+              <input class="form-input" id="buyerEmail" type="email" required placeholder="trader@domain.com" />
+            </div>
+            <div class="form-group">
+              <label for="buyerContact">Telegram or Discord ID *</label>
+              <input class="form-input" id="buyerContact" type="text" required placeholder="@username" />
+            </div>
+            <div class="form-group">
+              <label for="buyerMachineId">
+                <span>NT8 Machine ID *</span>
+                <span style="color:var(--cyan); font-weight:400; font-size:11px;">Help → About → Machine ID</span>
+              </label>
+              <input class="form-input" id="buyerMachineId" type="text" required placeholder="A1B2C3D4E5F6..." />
+            </div>
+            <div class="form-group">
+              <label for="buyerTxid">Transaction Hash (TxID) *</label>
+              <input class="form-input" id="buyerTxid" type="text" required placeholder="Paste on-chain TxID" />
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-block" id="submitOrderBtn">
+            Generate Instant Verification Ticket
+          </button>
+        </form>
+
+        <div class="order-confirmed-box" id="orderConfirmedBox">
+          <div class="mono text-emerald" style="font-size:12px; font-weight:700; margin-bottom:6px;">
+            ✓ VERIFICATION TICKET GENERATED
+          </div>
+          <p style="font-size:13.5px; color:var(--text-secondary); margin-bottom:14px;">
+            Send your pre-filled verification ticket with 1 click below for priority on-chain confirmation &amp; NinjaTrader 8 license activation:
+          </p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="#" id="sendTelegramTicketBtn" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
+              Send Ticket on Telegram (Fastest)
+            </a>
+            <a href="#" id="sendEmailTicketBtn" class="btn btn-outline btn-sm">
+              Send via Email
+            </a>
+            <button type="button" id="copyTicketBtn" class="btn btn-outline btn-sm">
+              Copy Ticket Text
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULLSCREEN IMAGE LIGHTBOX WITH ARROWS & CAPTION -->
+  <div class="lightbox-overlay" id="lightboxOverlay" aria-hidden="true">
+    <button class="lightbox-close-top" id="lightboxCloseBtn" aria-label="Close Fullscreen">&times;</button>
+    <button class="lightbox-nav lightbox-prev" id="lightboxPrevBtn" aria-label="Previous Chart">&#8249;</button>
+    <div class="lightbox-content" id="lightboxContent">
+      <img id="lightboxImg" src="" alt="Full resolution NinjaTrader 8 screenshot" />
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+    <button class="lightbox-nav lightbox-next" id="lightboxNextBtn" aria-label="Next Chart">&#8250;</button>
+  </div>
+
+  <!-- VIDEO PLAYER MODAL -->
+  <div class="modal-overlay" id="videoModal" aria-hidden="true">
+    <div class="modal-box" style="max-width:900px;">
+      <div class="modal-header">
+        <h3 id="videoModalTitle" style="font-size:17px;">Live Walkthrough</h3>
+        <button class="modal-close" id="closeVideoModal">&times;</button>
+      </div>
+      <div class="modal-body" id="videoModalBody" style="padding:0; background:#000;"></div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toastEl">Copied to clipboard</div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <script src="config.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
