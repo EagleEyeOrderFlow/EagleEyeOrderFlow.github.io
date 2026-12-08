@@ -17,7 +17,7 @@
       id: "eagle-gc-live-trade",
       product: "eagle",
       alsoShows: ["sniper"],
-      productBadge: "01 • EAGLE-EYE PRO (LIVE 5-CONTRACT TRADE)",
+      productBadge: "01 • EAGLE-EYE PRO (LIVE 5-CONTRACT GOLD)",
       badgeClass: "green",
       thumbLabel: "LIVE GC 5-Lot",
       src: "assets/images/eagle-gc-1m-live-trade.jpg",
@@ -25,6 +25,19 @@
       shortTitle: "EAGLE-EYE PRO • LIVE GC 1-MIN (▲ BUY A+ 4.2R • 5 CONTRACTS)",
       desc: "Real 5-contract long entry at 3784.9 directly off PUT WALL #1 FLOOR (3783.60) & Dark Pool Block #2 (3784.50) inside Positive Gamma. Confirmed live by BUY A+ 4.2R, SWEEP ▲ 21, and 63-lot aggressive buyer/iceberg absorption — smashing straight past target (3804.1) for multi-thousand-dollar profit.",
       tags: ["LIVE 5 CONTRACTS", "▲ BUY A+ 4.2R", "SWEEP ▲ 21", "63-LOT BUYER"]
+    },
+    {
+      id: "eagle-es-live-trade",
+      product: "eagle",
+      alsoShows: ["sniper"],
+      productBadge: "01 • EAGLE-EYE PRO (LIVE 5-CONTRACT ES)",
+      badgeClass: "green",
+      thumbLabel: "LIVE ES 5-Lot",
+      src: "assets/images/eagle-es-1m-live-trade.jpg",
+      title: "LIVE S&P 500 (ES 1m) — 480-Lot & 227-Lot Icebergs + Short-GEX Exit",
+      shortTitle: "EAGLE-EYE PRO • LIVE ES 1-MIN (5 CONTRACTS • +10.25 PTS)",
+      desc: "Real 5-contract ES long entered off the institutional buy floor (7260.00) riding massive hidden Iceberg buyers (ICE ▲ 480 & ICE ▲ 227). When price repeatedly failed to break SHORT-GEX RESIST #1 (7268.25) and ICE ▼ 226 stepped in, exited cleanly with strong profit.",
+      tags: ["LIVE 5 CONTRACTS", "ICE ▲ 480", "ICE ▲ 227", "SHORT-GEX EXIT"]
     },
     {
       id: "eagle-es-fix",
@@ -355,6 +368,16 @@
           { cls: "green", txt: "▲ BUY A+ 4.2R" },
           { cls: "gold", txt: "SWEEP ▲ 21" },
           { cls: "cyan", txt: "63-LOT BUYER / ICE" }
+        ]
+      },
+      es_live: {
+        src: "assets/images/eagle-es-1m-live-trade.jpg",
+        alt: "Live 5-Contract S&P 500 ES trade riding ICE 480 and ICE 227 Icebergs and exiting at Short-GEX Resistance",
+        label: "LIVE ES 1m (5 Contracts) — 480-Lot Icebergs + Short-GEX Resistance Exit",
+        badges: [
+          { cls: "green", txt: "+10.25 PTS (5 LOTS)" },
+          { cls: "cyan", txt: "ICE ▲ 480 & 227" },
+          { cls: "red", txt: "SHORT-GEX 7268.25" }
         ]
       },
       es_fix: {

@@ -111,21 +111,21 @@ window.SITE_CONFIG = {
     },
     {
       id: "vid2",
+      title: "LIVE S&P 500 (ES) 5-Contract Trade: 480-Lot Icebergs & Short-GEX Exit",
+      duration: "LIVE VIDEO",
+      instrument: "01. EAGLE-EYE PRO • LIVE ES 1-Min",
+      youtubeId: "fRhh_769YHk",
+      thumbnail: "assets/images/eagle-es-1m-live-trade.jpg",
+      summary: "Live 5-contract long off the institutional buy floor riding ICE ▲ 480 & ICE ▲ 227 hidden buyers, then taking clean profit right as ICE ▼ 226 defended Short-GEX Resistance (7268.25)."
+    },
+    {
+      id: "vid3",
       title: "OrderFlow Lab: 28-Signal Consensus Builder, Auto-Discovery & Prop Simulator",
-      duration: "06:18",
+      duration: "WALKTHROUGH",
       instrument: "02. ORDERFLOW LAB • GC 60/20 Range",
       youtubeId: "",
       thumbnail: "assets/images/of-lab-builder-gc60r.jpg",
       summary: "Full walkthrough of selecting 10+ simultaneous Bid/Ask Order Flow signals on one candle, Purged Walk-Forward, and Prop Firm Trailing DD validation."
-    },
-    {
-      id: "vid3",
-      title: "ES 15-Min London Fix Breakdown + Gamma Flip 300-Point Institutional Drop",
-      duration: "04:42",
-      instrument: "01 & 03 • ES 15-Min Breakdown",
-      youtubeId: "",
-      thumbnail: "assets/images/eagle-es-15m-londonfix.jpg",
-      summary: "Watch how breaking the automated LDN FIX S floor below Gamma Flip + Bear Triad SMT in CME Sniper V5 unleashes a massive ES selloff."
     }
   ]
 };
