@@ -2288,3 +2288,100 @@ button {
 @media (max-width: 560px) {
   .delivery-steps-mini { grid-template-columns: 1fr; }
 }
+
+
+/* ============================================================================
+   METATRADER 4 / 5 DUAL-EXECUTION BANNER (NT8 SIGNAL -> MT4/MT5 EXECUTION)
+   ============================================================================ */
+.mt-banner {
+  background:
+    radial-gradient(ellipse 65% 90% at 15% 0%, rgba(0, 212, 255, 0.14), transparent 65%),
+    radial-gradient(ellipse 65% 90% at 85% 100%, rgba(0, 230, 118, 0.12), transparent 65%),
+    linear-gradient(135deg, #091221 0%, #060a12 100%);
+  border: 1.5px solid var(--cyan-border);
+  border-radius: var(--radius-lg);
+  padding: 38px 36px;
+  box-shadow: 0 22px 60px rgba(0, 212, 255, 0.10);
+}
+
+.mt-banner-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 30px;
+  align-items: center;
+}
+
+.mt-flow-box {
+  background: #05080f;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  font-family: var(--font-mono);
+}
+
+.mt-flow-steps {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.mt-node {
+  flex: 1;
+  background: #0b1322;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 12px 10px;
+  text-align: center;
+}
+
+.mt-node.nt8 {
+  border-color: var(--emerald-border);
+}
+
+.mt-node.mt5 {
+  border-color: var(--cyan-border);
+}
+
+.mt-node strong {
+  display: block;
+  font-size: 13px;
+  color: #fff;
+  margin-bottom: 3px;
+}
+
+.mt-node span {
+  font-size: 10.5px;
+  color: var(--text-secondary);
+}
+
+.mt-arrow {
+  font-size: 20px;
+  color: var(--emerald);
+  font-weight: 700;
+}
+
+.mt-map-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mt-map-pill {
+  font-size: 11px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  background: rgba(0, 230, 118, 0.08);
+  border: 1px solid var(--emerald-border);
+  color: #e2e8f0;
+}
+
+.mt-map-pill b {
+  color: var(--emerald);
+}
+
+@media (max-width: 920px) {
+  .mt-banner { padding: 26px 22px; }
+  .mt-banner-grid { grid-template-columns: 1fr; }
+}
