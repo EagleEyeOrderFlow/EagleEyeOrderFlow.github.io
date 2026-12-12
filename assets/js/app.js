@@ -207,6 +207,14 @@
   const $ = (sel) => document.querySelector(sel);
   const $$ = (sel) => Array.from(document.querySelectorAll(sel));
 
+  function trackEvent(path, title) {
+    try {
+      if (window.goatcounter && typeof window.goatcounter.count === "function") {
+        window.goatcounter.count({ path, title, event: true });
+      }
+    } catch {}
+  }
+
   function showToast(msg) {
     const t = $("#toastEl");
     if (!t) return;
@@ -858,6 +866,7 @@
       const addr = cfg.cryptoWallets[portalWalletIndex].address;
       try {
         await navigator.clipboard.writeText(addr);
+        trackEvent("click/copy-usdt-wallet", "Copied USDT TRC-20 Address");
         showToast("USDT wallet address copied!");
       } catch {
         showToast("Copy address manually from the box.");
@@ -947,6 +956,7 @@
       const card = $("#portalReceiptCard");
       card.classList.add("show");
       card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      trackEvent("event/submit-license-ticket", `Ticket Submitted (${prod.shortName})`);
       showToast(`Ticket ${portalLatestRef} generated!`);
     });
 
@@ -1033,6 +1043,7 @@
     const modal = $("#checkoutModal");
     modal.classList.add("open");
     modal.setAttribute("aria-hidden", "false");
+    trackEvent(`click/open-checkout-${activeProductKey}`, `Opened Checkout (${prod.shortName})`);
   }
 
   function initCheckout() {
