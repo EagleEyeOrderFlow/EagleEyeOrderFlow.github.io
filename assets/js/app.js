@@ -1146,11 +1146,51 @@
     }
   });
 
+  // Interactive 12-Month Recurring Tool Stack Calculator (works on index.html & compare.html)
+  function initStackCalculator() {
+    const list = $("#stackCalcList");
+    const totalEl = $("#calcAnnualTotal");
+    const saveEl = $("#calcSavingsNote");
+    if (!list || !totalEl) return;
+
+    function recalc() {
+      let monthly = 0;
+      list.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+        const item = cb.closest(".calc-item");
+        if (item) item.classList.toggle("checked", cb.checked);
+        if (cb.checked) monthly += Number(cb.getAttribute("data-monthly") || 0);
+      });
+      const annual = monthly * 12;
+      const suiteCost = (cfg.products.suite && cfg.products.suite.lifetimePrice) || 1190;
+      const diff = annual - suiteCost;
+
+      totalEl.textContent = `$${annual.toLocaleString("en-US")}/yr`;
+      if (saveEl) {
+        if (diff > 0) {
+          saveEl.textContent = `Estimated Year-1 Difference: Save ~$${diff.toLocaleString("en-US")}`;
+          saveEl.className = "mono text-emerald";
+        } else if (annual === 0) {
+          saveEl.textContent = "Select any monthly tools above to compare 12-month cost.";
+          saveEl.className = "mono text-muted";
+        } else {
+          saveEl.textContent = `Break-even within ~${Math.ceil(suiteCost / Math.max(monthly, 1))} months vs. recurring fees.`;
+          saveEl.className = "mono text-cyan";
+        }
+      }
+    }
+
+    list.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+      cb.addEventListener("change", recalc);
+    });
+    recalc();
+  }
+
   // Boot
   document.addEventListener("DOMContentLoaded", () => {
     captureAffiliateRef();
     hydrateBrand();
     initMobileNav();
+    initStackCalculator();
     initHeroChartSwitcher();
     initSuiteTabs();
     initFullGallery();
