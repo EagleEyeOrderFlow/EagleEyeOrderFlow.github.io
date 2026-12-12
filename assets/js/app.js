@@ -224,6 +224,48 @@
     t._timer = setTimeout(() => t.classList.remove("show"), 2600);
   }
 
+  async function copyTextWithFeedback(text, btnEl, successMsg) {
+    if (!text) return false;
+    let copied = false;
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(text);
+        copied = true;
+      } catch {
+        copied = false;
+      }
+    }
+    if (!copied) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-9999px";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        copied = document.execCommand("copy");
+        ta.remove();
+      } catch {
+        copied = false;
+      }
+    }
+    if (btnEl) {
+      if (!btnEl.dataset.origLabel) btnEl.dataset.origLabel = btnEl.textContent;
+      btnEl.textContent = copied ? "Copied ✓" : "Select & Copy";
+      if (copied) btnEl.classList.add("copied");
+      clearTimeout(btnEl._copyTimer);
+      btnEl._copyTimer = setTimeout(() => {
+        btnEl.textContent = btnEl.dataset.origLabel;
+        btnEl.classList.remove("copied");
+      }, 2000);
+    }
+    showToast(copied ? successMsg : "Select and copy the text manually.");
+    return copied;
+  }
+
   function formatUSD(amount) {
     return "$" + Number(amount).toLocaleString("en-US");
   }
@@ -706,9 +748,9 @@
       modalTitle.textContent = vid.title;
       if (vid.youtubeId) {
         modalBody.innerHTML = `
-          <div style="position:relative; padding-bottom:56.25%; height:0;">
-            <iframe src="https://www.youtube.com/embed/${vid.youtubeId}?autoplay=1"
-              style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;"
+          <div class="video-embed-wrap">
+            <iframe src="https://www.youtube.com/embed/${vid.youtubeId}?autoplay=1&rel=0"
+              title="${vid.title}"
               allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
           </div>`;
       } else {
@@ -725,6 +767,14 @@
           </div>`;
       }
       modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+    }
+
+    function closeVideoModal() {
+      if (!modal) return;
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+      modalBody.innerHTML = "";
     }
 
     grid.querySelectorAll("[data-video-idx]").forEach((thumb) => {
@@ -737,15 +787,9 @@
       openVideoModal(cfg.videos[0]);
     });
 
-    closeBtn?.addEventListener("click", () => {
-      modal.classList.remove("open");
-      modalBody.innerHTML = "";
-    });
+    closeBtn?.addEventListener("click", closeVideoModal);
     modal?.addEventListener("click", (e) => {
-      if (e.target === modal) {
-        modal.classList.remove("open");
-        modalBody.innerHTML = "";
-      }
+      if (e.target === modal) closeVideoModal();
     });
   }
 
@@ -754,8 +798,10 @@
     const isLife = currentBilling === "lifetime";
     Object.keys(cfg.products).forEach((key) => {
       const p = cfg.products[key];
-      const el = $(`[data-price-el="${key}"]`);
-      if (el) el.textContent = formatUSD(isLife ? p.lifetimePrice : p.quarterlyPrice);
+      const formatted = formatUSD(isLife ? p.lifetimePrice : p.quarterlyPrice);
+      $$(`[data-price-el="${key}"]`).forEach((el) => {
+        el.textContent = formatted;
+      });
     });
 
     $$("[data-cycle-el]").forEach((el) => {
@@ -764,10 +810,25 @@
         : "Billed every 3 months • Cancel anytime";
     });
 
+    const singleSum = isLife
+      ? cfg.products.suite.originalLifetime
+      : cfg.products.sniper.quarterlyPrice +
+        cfg.products.eagle.quarterlyPrice +
+        cfg.products.lab.quarterlyPrice;
+    const suitePrice = isLife
+      ? cfg.products.suite.lifetimePrice
+      : cfg.products.suite.quarterlyPrice;
+    const savings = Math.max(0, singleSum - suitePrice);
+
     const strike = $("#suiteStrike");
     if (strike) {
-      strike.style.display = isLife ? "inline" : "none";
-      strike.textContent = formatUSD(cfg.products.suite.originalLifetime);
+      strike.style.display = "inline";
+      strike.textContent = formatUSD(singleSum);
+    }
+
+    const ribbon = $("#suiteRibbon");
+    if (ribbon) {
+      ribbon.textContent = `ALL 3 TOOLS — SAVE ${formatUSD(savings)}`;
     }
   }
 
@@ -793,17 +854,21 @@
     $$(".faq-item").forEach((item) => {
       const q = item.querySelector(".faq-q");
       const a = item.querySelector(".faq-a");
-      if (item.classList.contains("open")) {
+      const initiallyOpen = item.classList.contains("open");
+      q.setAttribute("aria-expanded", initiallyOpen ? "true" : "false");
+      if (initiallyOpen) {
         a.style.maxHeight = a.scrollHeight + "px";
       }
       q.addEventListener("click", () => {
         const isOpen = item.classList.contains("open");
         $$(".faq-item").forEach((other) => {
           other.classList.remove("open");
+          other.querySelector(".faq-q")?.setAttribute("aria-expanded", "false");
           other.querySelector(".faq-a").style.maxHeight = null;
         });
         if (!isOpen) {
           item.classList.add("open");
+          q.setAttribute("aria-expanded", "true");
           a.style.maxHeight = a.scrollHeight + "px";
         }
       });
@@ -864,13 +929,8 @@
 
     copyBtn?.addEventListener("click", async () => {
       const addr = cfg.cryptoWallets[portalWalletIndex].address;
-      try {
-        await navigator.clipboard.writeText(addr);
-        trackEvent("click/copy-usdt-wallet", "Copied USDT TRC-20 Address");
-        showToast("USDT wallet address copied!");
-      } catch {
-        showToast("Copy address manually from the box.");
-      }
+      const ok = await copyTextWithFeedback(addr, copyBtn, "USDT (TRC-20) wallet address copied!");
+      if (ok) trackEvent("click/copy-usdt-wallet", "Copied USDT TRC-20 Address");
     });
 
     updatePortalWalletView();
@@ -960,13 +1020,9 @@
       showToast(`Ticket ${portalLatestRef} generated!`);
     });
 
-    $("#ptCopyBtn")?.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(portalLatestTicketText);
-        showToast("License ticket copied!");
-      } catch {
-        showToast("Select and copy the ticket text.");
-      }
+    const ptCopyBtn = $("#ptCopyBtn");
+    ptCopyBtn?.addEventListener("click", () => {
+      copyTextWithFeedback(portalLatestTicketText, ptCopyBtn, "License ticket copied!");
     });
 
     $("#ptDownloadBtn")?.addEventListener("click", () => {
@@ -1071,12 +1127,8 @@
 
     copyAddrBtn?.addEventListener("click", async () => {
       const addr = cfg.cryptoWallets[activeWalletIndex].address;
-      try {
-        await navigator.clipboard.writeText(addr);
-        showToast("Wallet address copied!");
-      } catch {
-        showToast("Select and copy the address manually.");
-      }
+      const ok = await copyTextWithFeedback(addr, copyAddrBtn, "USDT (TRC-20) wallet address copied!");
+      if (ok) trackEvent("click/copy-usdt-wallet", "Copied USDT TRC-20 Address (Modal)");
     });
 
     form?.addEventListener("submit", async (e) => {
@@ -1131,13 +1183,8 @@
       showToast("Verification ticket ready!");
     });
 
-    copyTicketBtn?.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(latestTicketText);
-        showToast("Order ticket copied!");
-      } catch {
-        showToast("Unable to copy automatically.");
-      }
+    copyTicketBtn?.addEventListener("click", () => {
+      copyTextWithFeedback(latestTicketText, copyTicketBtn, "Order ticket copied!");
     });
   }
 
@@ -1145,9 +1192,19 @@
   document.addEventListener("keydown", (e) => {
     const lbOpen = $("#lightboxOverlay")?.classList.contains("open");
     if (e.key === "Escape") {
-      $("#checkoutModal")?.classList.remove("open");
+      const coModal = $("#checkoutModal");
+      if (coModal?.classList.contains("open")) {
+        coModal.classList.remove("open");
+        coModal.setAttribute("aria-hidden", "true");
+      }
       closeLightbox();
-      $("#videoModal")?.classList.remove("open");
+      const vModal = $("#videoModal");
+      if (vModal?.classList.contains("open")) {
+        vModal.classList.remove("open");
+        vModal.setAttribute("aria-hidden", "true");
+        const vBody = $("#videoModalBody");
+        if (vBody) vBody.innerHTML = "";
+      }
     } else if (lbOpen && e.key === "ArrowLeft" && lightboxItems.length > 1) {
       lightboxIndex = (lightboxIndex - 1 + lightboxItems.length) % lightboxItems.length;
       renderLightboxCurrent();

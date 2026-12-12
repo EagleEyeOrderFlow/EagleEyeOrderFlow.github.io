@@ -445,8 +445,8 @@
                 </div>
 
                 <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                  <button class="btn btn-primary" data-open-checkout="eagle">License Eagle-Eye Pro ($590)</button>
-                  <button class="btn btn-gold" data-open-checkout="suite">Full 3-Tool Suite ($1,190)</button>
+                  <button class="btn btn-primary" data-open-checkout="eagle">License Eagle-Eye Pro (<span data-price-el="eagle">$590</span>)</button>
+                  <button class="btn btn-gold" data-open-checkout="suite">Full 3-Tool Suite (<span data-price-el="suite">$1,190</span>)</button>
                 </div>
               </div>
 
@@ -506,8 +506,8 @@
                 </div>
 
                 <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                  <button class="btn btn-primary" data-open-checkout="lab">License OrderFlow Lab ($790)</button>
-                  <button class="btn btn-gold" data-open-checkout="suite">Full 3-Tool Suite ($1,190)</button>
+                  <button class="btn btn-primary" data-open-checkout="lab">License OrderFlow Lab (<span data-price-el="lab">$790</span>)</button>
+                  <button class="btn btn-gold" data-open-checkout="suite">Full 3-Tool Suite (<span data-price-el="suite">$1,190</span>)</button>
                 </div>
               </div>
 
@@ -567,8 +567,8 @@
                 </div>
 
                 <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                  <button class="btn btn-primary" data-open-checkout="sniper">License CME Sniper V5 ($290)</button>
-                  <button class="btn btn-gold" data-open-checkout="suite">Full 3-Tool Suite ($1,190)</button>
+                  <button class="btn btn-primary" data-open-checkout="sniper">License CME Sniper V5 (<span data-price-el="sniper">$290</span>)</button>
+                  <button class="btn btn-gold" data-open-checkout="suite">Full 3-Tool Suite (<span data-price-el="suite">$1,190</span>)</button>
                 </div>
               </div>
 
@@ -702,7 +702,7 @@
 
           <!-- FULL SUITE -->
           <div class="price-card featured">
-            <div class="price-ribbon">ALL 3 TOOLS — SAVE $480</div>
+            <div class="price-ribbon" id="suiteRibbon">ALL 3 TOOLS — SAVE $480</div>
             <div class="price-tag text-gold">Complete Quant Desk</div>
             <h3>Full Institutional Suite</h3>
             <p class="price-desc">Own all 3 independent NinjaTrader 8 systems together with dual-PC licensing.</p>
@@ -720,7 +720,7 @@
               <li>Direct Setup &amp; Configuration Support</li>
               <li>All Future Updates Included</li>
             </ul>
-            <button class="btn btn-gold btn-block" data-open-checkout="suite">Select Full Suite ($1,190)</button>
+            <button class="btn btn-gold btn-block" id="suiteCtaBtn" data-open-checkout="suite">Select Full Suite (<span data-price-el="suite">$1,190</span>)</button>
           </div>
         </div>
 
@@ -982,7 +982,7 @@
 
         <div class="faq-list">
           <div class="faq-item open">
-            <button class="faq-q">
+            <button type="button" class="faq-q" aria-expanded="true">
               <span>Are the 3 tools independent or do I have to buy all three?</span>
               <span class="faq-plus">+</span>
             </button>
@@ -994,7 +994,7 @@
           </div>
 
           <div class="faq-item">
-            <button class="faq-q">
+            <button type="button" class="faq-q" aria-expanded="false">
               <span>I trade Gold (XAUUSD) or Indices on MetaTrader 4 / 5 — how does this help me?</span>
               <span class="faq-plus">+</span>
             </button>
@@ -1006,7 +1006,7 @@
           </div>
 
           <div class="faq-item">
-            <button class="faq-q">
+            <button type="button" class="faq-q" aria-expanded="false">
               <span>What happens if I upgrade my computer or reinstall Windows?</span>
               <span class="faq-plus">+</span>
             </button>
@@ -1018,7 +1018,7 @@
           </div>
 
           <div class="faq-item">
-            <button class="faq-q">
+            <button type="button" class="faq-q" aria-expanded="false">
               <span>Why is there no free trial, and what is your refund policy?</span>
               <span class="faq-plus">+</span>
             </button>
@@ -1030,7 +1030,7 @@
           </div>
 
           <div class="faq-item">
-            <button class="faq-q">
+            <button type="button" class="faq-q" aria-expanded="false">
               <span>Does this work with Prop Firms like Apex, Topstep, MyFundedFutures, or FTMO?</span>
               <span class="faq-plus">+</span>
             </button>
@@ -1210,12 +1210,12 @@
 
   <!-- VIDEO PLAYER MODAL -->
   <div class="modal-overlay" id="videoModal" aria-hidden="true">
-    <div class="modal-box" style="max-width:900px;">
+    <div class="modal-box video-modal-box" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
       <div class="modal-header">
         <h3 id="videoModalTitle" style="font-size:16.5px; color:#fff;">Live Walkthrough</h3>
-        <button class="modal-close" id="closeVideoModal">&times;</button>
+        <button type="button" class="modal-close" id="closeVideoModal" aria-label="Close Video">&times;</button>
       </div>
-      <div class="modal-body" id="videoModalBody" style="padding:0; background:#000;"></div>
+      <div class="modal-body video-modal-body" id="videoModalBody"></div>
     </div>
   </div>
 
